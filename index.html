@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>PunMigo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="page">
+  <header>
+    <div class="logo">PunMigo</div>
+    <nav>
+      <a href="#mint">Mint</a>
+      <a href="#gallery">Gallery</a>
+      <a id="openseaLink" href="#" target="_blank">OpenSea</a>
+      <a id="etherscanLink" href="#" target="_blank">Etherscan</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="heroText">
+      <div class="badge">10,000 ONCHAIN PUNKS</div>
+      <h1>PunMigo</h1>
+      <p>The 10,000 CryptoPunks reimagined as Nakamigos. All Punks are 1 to 1 and completely stored on-chain.</p>
+
+      <div class="info">
+        <div><b>10,000</b><span>Supply</span></div>
+        <div><b>1 FREE</b><span>Per wallet</span></div>
+        <div><b>0.00005</b><span>Next mints</span></div>
+      </div>
+    </div>
+
+    <div class="slidebox">
+      <img class="slide active" src="assets/slide1.png">
+      <img class="slide" src="assets/slide2.jpeg">
+      <img class="slide" src="assets/slide3.png">
+      <img class="slide" src="assets/slide4.jpeg">
+      <img class="slide" src="assets/slide5.jpeg">
+    </div>
+  </section>
+
+  <section id="mint" class="mintWindow">
+    <div class="windowTop">
+      <span class="dot"></span>
+      <b>PunMigo Mint</b>
+      <span id="state">public read mode</span>
+    </div>
+
+    <div class="mintBody">
+      <div class="stats">
+        <div><b id="mintedText">0</b><span>Minted</span></div>
+        <div><b id="remainingText">10000</b><span>Remaining</span></div>
+        <div><b id="priceLabel">FREE → 0.00005 ETH</b><span>Price</span></div>
+      </div>
+
+      <div class="progressLine">
+        <div class="progressMeta">
+          <span>Supply progress</span>
+          <span id="supplyText">0 / 10000</span>
+        </div>
+        <div class="progress"><div id="progressBar"></div></div>
+      </div>
+
+      <div class="connect">
+        <button id="connectWalletBtn">Connect Wallet</button>
+        <button id="disconnectBtn">Disconnect</button>
+        <button id="refreshSupplyBtn">Refresh Supply</button>
+        <span id="wallet">not connected</span>
+      </div>
+
+      <div class="controls">
+        <button id="minusBtn">-</button>
+        <input id="amountInput" value="1">
+        <button id="plusBtn">+</button>
+        <div class="price">Total: <b id="priceText">FREE</b></div>
+        <button id="mintBtn" class="mintBtn">Mint PunMigo</button>
+      </div>
+
+      <p class="hint">Supply, minted and remaining load without wallet connection.</p>
+      <p id="status"></p>
+    </div>
+  </section>
+
+  <section id="gallery" class="gallerySection">
+    <div class="sectionHead">
+      <h2>Preview Gallery</h2>
+      <button id="loadGalleryBtn">Load minted</button>
+    </div>
+
+    <div class="previewGrid">
+      <img src="assets/slide1.png">
+      <img src="assets/slide2.jpeg">
+      <img src="assets/slide3.png">
+      <img src="assets/slide4.jpeg">
+      <img src="assets/slide5.jpeg">
+    </div>
+
+    <div id="galleryGrid" class="mintedGrid">
+      <div class="empty">minted gallery loads from contract after address is added</div>
+    </div>
+  </section>
+</main>
+
+<div id="walletModal" class="modal hidden">
+  <div class="modalCard">
+    <button id="closeModalBtn" class="close">×</button>
+    <h3>Connect Wallet</h3>
+    <button id="browserWalletBtn">MetaMask / Rabby / Browser Wallet</button>
+    <button id="walletConnectBtn">WalletConnect QR / Mobile Wallets</button>
+  </div>
+</div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
